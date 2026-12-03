@@ -1,0 +1,117 @@
+/* TRACE front door. Same typeface as Speak Up (Atkinson Hyperlegible, made
+   for low-vision reading), bundled in fonts/ so the page works offline.
+   Each area has its own color. The shared habits stay put: Home top left,
+   Listen top right, real text everywhere, big tap targets, no timers. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("fonts/atkinson-400.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("fonts/atkinson-700.woff2") format("woff2"); }
+
+:root {
+  --ink: #171a45;
+  --paper: #f1f4fb;
+  --white: #ffffff;
+  --soft: #4a5378;
+  --line: #c5cde6;
+  --focus: #ffcb3d;
+  --r: 18px;
+  font-size: 112.5%;   /* 18px base */
+}
+
+/* One color per area. Ink text on every one of them passes AA contrast. */
+[data-area="school"]      { --tone: #ffcb3d; }
+[data-area="work"]        { --tone: #c7b8ff; }
+[data-area="home"]        { --tone: #ffa787; }
+[data-area="out"]         { --tone: #7fd9c4; }
+[data-area="health"]      { --tone: #bfe66a; }
+[data-area="speaking-up"] { --tone: #9cc4ff; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); }
+h1:focus { outline: none; box-shadow: none; }
+
+.wrap { width: 100%; max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+.wrap--narrow { max-width: 46rem; }
+.ico { width: 1.5em; height: 1.5em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- top bar: Home on the left, Listen on the right ---------- */
+.bar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.bar__in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.bar__home {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: .3rem .6rem;
+  font-weight: 700; text-decoration: none; border-radius: 8px;
+}
+.bar__home:hover { text-decoration: underline; }
+.bar__mark { font-weight: 700; letter-spacing: .08em; }
+.listen {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .4rem 1rem;
+  background: var(--focus); border: 2px solid var(--ink); border-radius: 999px; font-weight: 700;
+}
+.listen:hover, .listen[aria-pressed="true"] { background: var(--ink); color: var(--focus); }
+
+/* ---------- home: six areas ---------- */
+.hero { padding: 3rem 0 2rem; }
+.hero h1 { font-size: clamp(3.4rem, 15vw, 7rem); line-height: .92; letter-spacing: -.035em; }
+.hero p { font-size: 1.4rem; margin-top: 1rem; }
+
+.areas { display: grid; gap: 1rem; grid-template-columns: 1fr; padding-bottom: 3rem; }
+@media (min-width: 40rem) { .areas { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 60rem) { .areas { grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; } }
+
+.areas li { display: flex; }
+.area {
+  flex: 1;
+  display: flex; flex-direction: column; gap: .35rem; min-height: 11rem; padding: 1.4rem 1.5rem 1.5rem;
+  background: var(--tone); color: var(--ink); text-decoration: none;
+  border: 3px solid var(--ink); border-radius: var(--r);
+  box-shadow: 0 6px 0 var(--ink);
+  transition: transform .12s, box-shadow .12s;
+}
+.area:hover, .area:focus-visible { transform: translateY(3px); box-shadow: 0 3px 0 var(--ink); }
+.area .ico { width: 2.6rem; height: 2.6rem; stroke-width: 1.6; margin-bottom: auto; }
+.area__name { font-size: 1.9rem; font-weight: 700; line-height: 1.1; margin-top: 1rem; }
+.area__line { font-size: 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .area { transition: none; } }
+
+/* ---------- one area ---------- */
+.top { background: var(--tone); border-bottom: 3px solid var(--ink); padding: 2.25rem 0 2rem; }
+.top .ico { width: 3rem; height: 3rem; stroke-width: 1.5; }
+.top h1 { font-size: clamp(2.6rem, 11vw, 4.5rem); line-height: 1; letter-spacing: -.03em; margin-top: .5rem; }
+.top p { font-size: 1.3rem; margin-top: .5rem; }
+
+.part { padding-top: 2.25rem; }
+.part:last-of-type { padding-bottom: 3rem; }
+.part h2 { font-size: 1.6rem; line-height: 1.2; }
+.list { margin-top: 1rem; display: grid; gap: .9rem; }
+
+.card {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem 1rem;
+  padding: 1.1rem 1.25rem; background: var(--white); color: var(--ink); text-decoration: none;
+  border: 2px solid var(--ink); border-radius: var(--r);
+}
+.card:hover { background: var(--tone); }
+.card__name { font-size: 1.3rem; font-weight: 700; line-height: 1.25; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 2px; }
+.card__note { grid-column: 1; font-size: 1.1rem; }
+.card__go { grid-column: 2; grid-row: 1 / span 3; display: inline-flex; }
+.card__go .ico { width: 1.9rem; height: 1.9rem; }
+.card__meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .35rem; font-size: .95rem; color: var(--soft); }
+.tag { display: inline-flex; align-items: center; gap: .3rem; padding: .1rem .6rem; background: var(--ink); color: var(--white); border-radius: 999px; font-weight: 700; }
+
+/* Our own tools stand out from the outside links. */
+.card--thing { background: var(--tone); border-width: 3px; box-shadow: 0 5px 0 var(--ink); padding: 1.4rem 1.5rem; }
+.card--thing:hover { background: var(--white); }
+.card--thing .card__name { font-size: 1.6rem; }
+
+.foot { border-top: 2px solid var(--line); padding: 1.25rem 0 2rem; font-size: .95rem; color: var(--soft); }
+.foot a { color: inherit; display: inline-block; min-height: 24px; }
+
+/* The projector: larger type on a wide screen. */
+@media (min-width: 90rem) { :root { font-size: 131.25%; } }

@@ -1,0 +1,61 @@
+/* TRACE front door, staff map. Plain and dense on purpose: this is a
+   working reference for staff, not a student screen. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("fonts/atkinson-400.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("fonts/atkinson-700.woff2") format("woff2"); }
+
+:root { --ink: #171a45; --paper: #f1f4fb; --white: #fff; --soft: #4a5378; --line: #c5cde6; --focus: #ffcb3d; }
+[data-area="school"]      { --tone: #ffcb3d; }
+[data-area="work"]        { --tone: #c7b8ff; }
+[data-area="home"]        { --tone: #ffa787; }
+[data-area="out"]         { --tone: #7fd9c4; }
+[data-area="health"]      { --tone: #bfe66a; }
+[data-area="speaking-up"] { --tone: #9cc4ff; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", sans-serif; line-height: 1.45; }
+h1, h2, h3, p, ul { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 3px var(--ink); }
+.wrap { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; }
+
+.head { padding: 2rem 0 1.5rem; border-bottom: 2px solid var(--ink); }
+.head h1 { font-size: 2rem; line-height: 1.15; }
+.head p { margin-top: .5rem; max-width: 46rem; }
+.head .back { display: inline-block; margin-bottom: 1rem; font-weight: 700; min-height: 24px; }
+.note { margin-top: 1rem; padding: .9rem 1.1rem; background: var(--white); border: 2px solid var(--ink); border-radius: 12px; max-width: 46rem; }
+
+.sum { display: flex; flex-wrap: wrap; gap: .75rem; padding: 1.5rem 0 0; list-style: none; }
+.sum li { padding: .6rem 1rem; background: var(--white); border: 2px solid var(--ink); border-radius: 12px; }
+.sum b { display: block; font-size: 1.6rem; line-height: 1.1; }
+
+.sec { padding-top: 2.25rem; }
+.sec h2 { display: inline-block; font-size: 1.4rem; padding: .25rem .9rem; background: var(--tone); border: 2px solid var(--ink); border-radius: 999px; }
+.sec .course { margin-top: .6rem; font-weight: 700; }
+.sec .gap { margin-top: .25rem; color: var(--soft); }
+
+.scroll { overflow-x: auto; margin-top: .9rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--white); }
+table { border-collapse: collapse; width: 100%; min-width: 58rem; font-size: .95rem; }
+caption { text-align: left; padding: .6rem .8rem; font-weight: 700; border-bottom: 2px solid var(--ink); }
+th, td { text-align: left; vertical-align: top; padding: .55rem .8rem; border-bottom: 1px solid var(--line); }
+thead th { font-size: .85rem; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+tbody th { font-weight: 700; min-width: 13rem; }
+tbody th small { display: block; font-weight: 400; color: var(--soft); }
+td.num { white-space: nowrap; }
+.who { display: inline-block; padding: .05rem .55rem; border-radius: 999px; border: 2px solid var(--ink); font-weight: 700; white-space: nowrap; }
+.who--student { background: #bfe66a; }
+.who--with-staff { background: #ffcb3d; }
+.who--staff { background: var(--white); }
+.who--hold { background: var(--ink); color: var(--white); }
+.no { color: #a3300f; font-weight: 700; }
+.yes { color: #0a6a50; font-weight: 700; }
+
+.foot { margin-top: 3rem; border-top: 2px solid var(--line); padding: 1.25rem 0 2.5rem; color: var(--soft); font-size: .95rem; }
+
+@media print {
+  body { background: #fff; font-size: 10pt; }
+  .scroll { overflow: visible; border-width: 1px; }
+  table { min-width: 0; }
+  .sec { break-inside: avoid-page; }
+  .head .back { display: none; }
+}
